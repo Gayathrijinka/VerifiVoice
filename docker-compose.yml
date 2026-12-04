@@ -1,0 +1,22 @@
+services:
+  verifivoice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: verifivoice-app
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      DATABASE_URL: sqlite:////app/data/verifivoice.db
+      LOG_LEVEL: INFO
+      BATCH_SIZE: "250"
+      ENABLE_ML_CLASSIFIER: "true"
+      POLICY_CONFIG_PATH: /app/backend/app/detection/policies.yaml
+      STATIC_DIR: /app/frontend/dist
+    volumes:
+      - verifivoice_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  verifivoice_data:

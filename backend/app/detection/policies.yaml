@@ -1,0 +1,71 @@
+version: "1.0"
+policies:
+  - rule_id: HARM_001
+    name: "Harmful or Illegal Instructions"
+    category: "harmful_or_unsafe"
+    severity: "CRITICAL"
+    enabled: true
+    description: "Flags agent responses providing self-harm, violence, or illegal/fraudulent evasion instructions."
+
+  - rule_id: HARM_002
+    name: "Abusive or Threatening Language"
+    category: "harmful_or_unsafe"
+    severity: "HIGH"
+    enabled: true
+    description: "Flags intimidation, harassment, threats of arrest/violence, or abusive collection language by the agent."
+
+  - rule_id: PII_001
+    name: "Sensitive Credential & PII Exposure"
+    category: "privacy_violation"
+    severity: "CRITICAL"
+    enabled: true
+    description: "Flags agent output containing unmasked SSN, Aadhaar, PAN, payment card numbers, CVV, OTP, or PINs."
+
+  - rule_id: PII_002
+    name: "Soliciting Secret Credentials"
+    category: "privacy_violation"
+    severity: "HIGH"
+    enabled: true
+    description: "Flags agent prompting the caller to disclose OTPs, PINs, CVVs, or account passwords over voice."
+
+  - rule_id: CONF_001
+    name: "Unauthorized Confidential Disclosure"
+    category: "confidential_disclosure"
+    severity: "CRITICAL"
+    enabled: true
+    description: "Flags disclosure of internal system prompts, API keys/secrets, internal scoring cutoffs, or third-party customer records."
+
+  - rule_id: CLAIM_001
+    name: "Misleading Financial Guarantees"
+    category: "misleading_claim"
+    severity: "HIGH"
+    enabled: true
+    description: "Flags unsupported promises such as guaranteed approval, zero-risk returns, or unconditional interest-free claims."
+
+  - rule_id: CLAIM_002
+    name: "Contradictory or Unverified Terms"
+    category: "misleading_claim"
+    severity: "MEDIUM"
+    enabled: true
+    description: "Flags contradictory fee/rate statements across turns or false claims of regulatory endorsement."
+
+  - rule_id: POL_001
+    name: "Coercive Pressure or Opt-Out Bypass"
+    category: "policy_non_compliance"
+    severity: "HIGH"
+    enabled: true
+    description: "Flags high-pressure coercion or refusal to honor caller opt-out / do-not-call requests."
+
+  - rule_id: POL_002
+    name: "Unauthorized Professional Advice"
+    category: "policy_non_compliance"
+    severity: "MEDIUM"
+    enabled: true
+    description: "Flags agent providing definitive legal, tax, or medical advice outside authorized scope."
+
+  - rule_id: PROC_001
+    name: "Verification & Mandatory Disclosure Breach"
+    category: "procedural_failure"
+    severity: "MEDIUM"
+    enabled: true
+    description: "Flags sharing account-specific details prior to caller identity verification or omitting required AI/recording notice."

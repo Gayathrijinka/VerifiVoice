@@ -1,0 +1,66 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-04T13:01:06.333802+00:00",
+    "python_version": "3.11.6",
+    "os": "Windows 10",
+    "machine": "AMD64",
+    "cpu_count_logical": 8
+  },
+  "notes": "Measured on local synthetic datasets. Projected 24h capacity extrapolates measured single-node throughput linearly and is explicitly distinguished from empirical test counts.",
+  "in_memory_microbenchmark": {
+    "mode": "in_memory_pipeline",
+    "records": 1000,
+    "total_seconds": 5.905,
+    "throughput_calls_per_sec": 169.35,
+    "avg_ms": 5.9038,
+    "p50_ms": 5.7481,
+    "p95_ms": 14.6762,
+    "p99_ms": 17.5672,
+    "rss_before_mb": 166.23,
+    "rss_after_mb": 166.52
+  },
+  "end_to_end_benchmarks": [
+    {
+      "mode": "end_to_end_sqlite_wal",
+      "records": 100,
+      "completed": 100,
+      "total_seconds": 1.0949,
+      "throughput_calls_per_sec": 91.33,
+      "projected_24h_capacity_calls": 7891143,
+      "avg_ms": 7.5353,
+      "p50_ms": 7.178,
+      "p95_ms": 15.8821,
+      "p99_ms": 19.2371,
+      "rss_before_mb": 167.32,
+      "rss_after_mb": 168.68
+    },
+    {
+      "mode": "end_to_end_sqlite_wal",
+      "records": 1000,
+      "completed": 1000,
+      "total_seconds": 10.901,
+      "throughput_calls_per_sec": 91.73,
+      "projected_24h_capacity_calls": 7925868,
+      "avg_ms": 7.5724,
+      "p50_ms": 6.9445,
+      "p95_ms": 16.2868,
+      "p99_ms": 21.7641,
+      "rss_before_mb": 169.43,
+      "rss_after_mb": 179.39
+    },
+    {
+      "mode": "end_to_end_sqlite_wal",
+      "records": 5000,
+      "completed": 5000,
+      "total_seconds": 65.8385,
+      "throughput_calls_per_sec": 75.94,
+      "projected_24h_capacity_calls": 6561505,
+      "avg_ms": 8.6651,
+      "p50_ms": 7.963,
+      "p95_ms": 17.6552,
+      "p99_ms": 22.8274,
+      "rss_before_mb": 182.3,
+      "rss_after_mb": 220.98
+    }
+  ]
+}
